@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nhtsa-vpic-makes"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "NHTSA vPIC vehicle makes subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nhtsa-vpic-makes"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nhtsa.vpic_make/list",
+  "nhtsa.vpic_make/get",
+  "nhtsa.vpic_make/schema",
+  "health/check",
+]
+subject_kinds = ["nhtsa.vpic_make"]
+
+[[env]]
+key = "NHTSA_VPIC_API_URL"
+description = "Optional NHTSA vPIC Vehicles API base URL. Defaults to https://vpic.nhtsa.dot.gov/api/vehicles."
+required = false
+
+[[env]]
+key = "NHTSA_VPIC_OFFSET"
+description = "Optional local make list offset. Defaults to 0."
+required = false
+
+[[env]]
+key = "NHTSA_VPIC_LIMIT"
+description = "Optional maximum make count from 1 to 1000. Defaults to 100."
+required = false
+
+[[env]]
+key = "NHTSA_VPIC_NAME"
+description = "Optional local make name filter applied after fetch, such as Aston."
+required = false
+
+[[env]]
+key = "NHTSA_VPIC_LOCAL_QUERY"
+description = "Optional local text query applied to make IDs, make names, and fetched vehicle type names."
+required = false
